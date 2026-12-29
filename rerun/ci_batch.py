@@ -60,6 +60,10 @@ BATCHES = {
     'all-memobj': [['--candidates', 'go,java,python,fastapi', '--endpoints', 'memobj', '--rates', '10,20,40']],
     'final-fiveway': [['--candidates', 'go,java,java-platform,fastapi-gil-uv', '--endpoints', 'park', '--rates', '250,1000'],
                       ['--candidates', 'go,java,java-platform,fastapi-gil-uv', '--endpoints', 'partner', '--rates', '1000']],
+    # finer steps around the ceiling, all three builds of one framework on one runner CPU. Rule fixed before the run:
+    # c = CPU per request at the lowest passing rate; a higher rate should pass if rate * c < N (N = 1 with the GIL, 2 without it).
+    'fine-fastapi': [['--candidates', 'fastapi-gil,fastapi-nogil,fastapi-t-gilon', '--endpoints', 'pycpu', '--rates', '20,30,33,36,40']],
+    'fine-aiohttp': [['--candidates', 'aiohttp-gil,aiohttp-nogil,aiohttp-t-gilon', '--endpoints', 'pycpu', '--rates', '20,30,33,36,40']],
     # optional pool-size sweep (THREADS is passed through matrix.py --env if supported; see RERUN2_PLAN.md section 4)
     # optional E and F
     'optional': [['--candidates', 'go,java,python,fastapi,django', '--endpoints', 'memobj', '--rates', '10,20'],
